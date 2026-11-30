@@ -13,8 +13,8 @@ project.rootProject.file("local.properties").takeIf { it.exists() }?.inputStream
     properties.load(it)
 }
 
-val verCode = 20261124
-val verName = "0.0.20"
+val verCode = 20261130
+val verName = "0.0.21"
 
 android {
     compileSdk {

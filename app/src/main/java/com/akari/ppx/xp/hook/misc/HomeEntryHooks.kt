@@ -2,15 +2,16 @@
 
 package com.akari.ppx.xp.hook.misc
 
+import android.content.Context
 import android.os.Bundle
-import android.os.Looper
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import com.akari.ppx.utils.findClass
-import com.akari.ppx.utils.hookAfterAllConstructors
 import com.akari.ppx.utils.hookAfterAllMethods
 import com.akari.ppx.utils.hookAfterMethod
+import com.akari.ppx.utils.hookBeforeMethod
 import com.akari.ppx.xp.Init.cl
 import com.akari.ppx.xp.hook.SwitchHook
 
@@ -98,24 +99,19 @@ class CoinFloatBallHook : SwitchHook("hide_coin_float_ball") {
             }
         }
 
-        // FeedDurationEntranceMgr draws the reading reward in its own wrapper.
-        val durationManager = runCatching {
-            "com.sup.superb.feedui.util.j".findClass(cl)
-        }.getOrNull() ?: return
-        val wrapperField = durationManager.declaredFields.singleOrNull {
-            it.type == ViewGroup::class.java
-        }?.apply { isAccessible = true } ?: return
-        durationManager.hookAfterAllConstructors { param ->
-            if (param.args.firstOrNull()?.javaClass?.name != "com.sup.superb.feedui.view.tabv2.FeedTabFragmentV2") {
-                return@hookAfterAllConstructors
-            }
-            val wrapper = wrapperField.get(param.thisObject) as? ViewGroup ?: return@hookAfterAllConstructors
-            // Keep the wrapper measured. The host repositions and shows its child on channel changes.
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                wrapper.visibility = View.INVISIBLE
-            } else {
-                wrapper.post { wrapper.visibility = View.INVISIBLE }
-            }
+        // Feeds, post details and video players all create the reading reward through this factory.
+        val durationService = "com.sup.superb.m_duration.DurationServiceImpl".findClass(cl)
+        val createOverlay = durationService.getDeclaredMethod("getDragRewardVideoLayout", Context::class.java)
+        val dispatchTouchEvent = createOverlay.returnType.getDeclaredMethod("dispatchTouchEvent", MotionEvent::class.java)
+        createOverlay.hookAfterMethod { param ->
+            val overlay = param.result as? View ?: return@hookAfterMethod
+            // The host measures and re-shows the container when switching pages.
+            overlay.alpha = 0f
+            overlay.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
+        dispatchTouchEvent.hookBeforeMethod { param ->
+            // The drag container otherwise consumes touches even when transparent.
+            if ((param.thisObject as View).alpha == 0f) param.result = false
         }
     }
 }

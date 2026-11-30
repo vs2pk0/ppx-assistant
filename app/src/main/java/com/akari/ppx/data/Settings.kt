@@ -576,7 +576,7 @@ val prefItems: List<List<PrefItem?>> = (0..3).map { index ->
                 SwitchItem(
                     key = "hide_coin_float_ball",
                     title = "隐藏金币悬浮球",
-                    summary = "隐藏首页右侧的金币任务和红包福利悬浮入口"
+                    summary = "隐藏首页、帖子详情和全屏视频等页面的金币及红包悬浮球，切换后重启皮皮虾"
                 ),
                 SwitchItem(
                     key = "hide_bottom_topic_tab",
