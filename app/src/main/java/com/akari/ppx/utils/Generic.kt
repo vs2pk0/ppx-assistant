@@ -1,6 +1,7 @@
 package com.akari.ppx.utils
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -9,7 +10,7 @@ import android.net.Uri
 import android.text.TextUtils
 import android.view.View
 import android.widget.Toast
-import com.akari.ppx.data.Const.GIT_PAGE_URI
+import com.akari.ppx.data.Const.PROJECT_PAGE_URI
 import com.akari.ppx.data.Const.TARGET_APP_ID
 import com.akari.ppx.ui.MainActivity
 import com.akari.ppx.xp.Init.asyncCallbackClass
@@ -154,10 +155,6 @@ fun setSettingKeyValue(callback: (key: String) -> Any?) {
     }
 }
 
-fun openGitPage(context: Context, unsatisfiedAction: () -> Unit = {}) = runCatching {
-    context.openBrowser(GIT_PAGE_URI)
-}.getOrNull() ?: run(unsatisfiedAction)
-
 fun startPPX(context: Context, unsatisfiedAction: () -> Unit = {}) = runCatching {
     context.packageManager.getLaunchIntentForPackage(TARGET_APP_ID)?.apply {
         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
@@ -192,6 +189,14 @@ fun Context.showToast(text: String) = Toast.makeText(this, text, Toast.LENGTH_SH
 fun Context.openBrowser(uri: String) = Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 }.let(this::startActivity)
+
+fun Context.openProjectPage() {
+    try {
+        openBrowser(PROJECT_PAGE_URI)
+    } catch (_: ActivityNotFoundException) {
+        showToast("未找到可打开下载页的应用")
+    }
+}
 
 fun String.splitByOr() = TextUtils.SimpleStringSplitter('|').run {
     val dest = ArrayList<String>(length)

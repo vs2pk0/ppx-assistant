@@ -4,12 +4,11 @@ import com.google.gson.JsonParser
 import java.net.HttpURLConnection
 import java.net.URL
 
-data class AssistantRelease(val version: String, val notes: String, val url: String)
+data class AssistantRelease(val version: String, val notes: String)
 
 object AssistantUpdates {
     // LSPosed 官方模块仓库的 Release 是更新来源。
     private const val API = "https://api.github.com/repos/Xposed-Modules-Repo/io.github.vs2pk0.piyou/releases/latest"
-    const val RELEASES = "https://github.com/Xposed-Modules-Repo/io.github.vs2pk0.piyou/releases"
 
     fun isNewer(candidate: String, current: String): Boolean {
         fun parts(value: String): List<java.math.BigInteger>? {
@@ -52,8 +51,7 @@ object AssistantUpdates {
             val name = json.get("name")?.takeUnless { it.isJsonNull }?.asString
             val version = releaseVersion(tag, name) ?: tag
             val body = json.get("body")?.takeUnless { it.isJsonNull }?.asString.orEmpty()
-            return AssistantRelease(version, body.ifBlank { "此版本暂无更新说明。" },
-                "$RELEASES/tag/${java.net.URLEncoder.encode(tag, "UTF-8")}")
+            return AssistantRelease(version, body.ifBlank { "此版本暂无更新说明。" })
         } finally {
             connection.disconnect()
         }

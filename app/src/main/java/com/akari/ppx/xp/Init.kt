@@ -7,7 +7,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.os.Handler
-import android.view.MotionEvent
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
@@ -175,10 +174,6 @@ object Init {
         cache["class_inexact_date"]?.findClass(cl)
     }
 
-    val vMotionEventHandlerClass by Weak {
-        cache["class_video_motion_event_handler"]?.findClass(cl)
-    }
-
     val commentHolderClass by Weak {
         cache["class_comment_holder"]?.findClass(cl)
     }
@@ -250,8 +245,6 @@ object Init {
     fun cellDigger() = cache["method_cell_digger"]!!
 
     fun inexactDate() = cache["method_inexact_date"]!!
-
-    fun vMotionEventHandler() = cache["method_video_motion_event_handler"]!!
 
     fun commentHolder() = cache["method_comment_holder"]!!
 
@@ -738,20 +731,6 @@ object Init {
         return arrayOfNulls(2)
     }
 
-    private fun findVMotionEventHandler(): Array<String?> {
-        classesList.filter {
-            it.startsWith("com.sup.superb.video.viewholder")
-        }.map {
-            it.findClass(cl)
-        }.forEach { c ->
-            c.declaredMethods.forEach { m ->
-                if (m.parameterTypes.size == 1 && m.parameterTypes[0] == MotionEvent::class.java)
-                    return arrayOf(c.name, m.name)
-            }
-        }
-        return arrayOfNulls(2)
-    }
-
     private fun findCommentHolder(): Array<String?> {
         classesList.filter {
             it.startsWith("com.sup.android.m_comment.docker.holder")
@@ -899,11 +878,6 @@ object Init {
             .checkOrPut("class_god_comment_digger", value = ::findGodCommentDigger)
             .checkOrPut("class_video_controller_handler", value = ::findVControllerHandler)
             .checkOrPut("class_inexact_date", "method_inexact_date", values = ::findInexactDate)
-            .checkOrPut(
-                "class_video_motion_event_handler",
-                "method_video_motion_event_handler",
-                values = ::findVMotionEventHandler
-            )
             .checkOrPut(
                 "class_comment_holder",
                 "method_comment_holder",

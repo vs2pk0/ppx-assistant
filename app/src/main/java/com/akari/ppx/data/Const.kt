@@ -12,7 +12,7 @@ object Const {
     const val SHARED_ROOT = "/storage/emulated/0/Android/media/$TARGET_APP_ID/$APP_NAME"
     const val CP_URI = "content://${com.akari.ppx.BuildConfig.APPLICATION_ID}.CP/"
     const val TAB_SCHEMA = "akari://open_zs"
-    const val GIT_PAGE_URI = "https://github.com/vs2pk0/ppx-assistant"
+    const val PROJECT_PAGE_URI = "https://mount.sb996.cn/software?pin=ppx-assistant"
     const val CHANNEL_KEY = "channels"
     const val MERGED_MEDIA_CHANNEL = 5
     const val ALLOW_STARTUP_HINT = "请给予助手后台运行权限，否则功能将不会生效"

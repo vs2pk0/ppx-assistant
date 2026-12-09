@@ -36,9 +36,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.akari.ppx.BuildConfig.VERSION_NAME
 import com.akari.ppx.R
-import com.akari.ppx.data.Const.GIT_PAGE_URI
 import com.akari.ppx.utils.VersionChecker
 import com.akari.ppx.utils.openBrowser
+import com.akari.ppx.utils.openProjectPage
 import com.akari.ppx.utils.showToast
 
 @Composable
@@ -99,10 +99,13 @@ fun AboutScreen(isActive: Boolean, checkingUpdate: Boolean, onCheckUpdate: () ->
             }
         }
 
+        val githubRepository = "github.com/vs2pk0/ppx-assistant"
         val coolapkUrl = "https://www.coolapk.com/u/270261"
         Card(shape = cardShape, elevation = 0.dp) {
             Column(Modifier.fillMaxWidth()) {
-                AboutLinkRow("更多软件", "mount.sb996.cn") { openLink("https://mount.sb996.cn/") }
+                AboutLinkRow("版本下载", "mount.sb996.cn") { context.openProjectPage() }
+                Divider(Modifier.padding(horizontal = 16.dp))
+                AboutLinkRow("GitHub 仓库", githubRepository) { openLink("https://$githubRepository") }
                 Divider(Modifier.padding(horizontal = 16.dp))
                 AboutLinkRow("酷安", "我的馬眼会发光") {
                     openExternal(context, coolapkUrl, "com.coolapk.market", coolapkUrl)
@@ -121,20 +124,6 @@ fun AboutScreen(isActive: Boolean, checkingUpdate: Boolean, onCheckUpdate: () ->
             }
         }
 
-        val projectLinks = listOf(
-            "项目源码" to GIT_PAGE_URI,
-            "问题反馈" to "$GIT_PAGE_URI/issues",
-            "版本下载" to "$GIT_PAGE_URI/releases",
-            "GitHub 主页" to "https://github.com/vs2pk0"
-        )
-        Card(shape = cardShape, elevation = 0.dp) {
-            Column(Modifier.fillMaxWidth()) {
-                projectLinks.forEachIndexed { index, (title, url) ->
-                    if (index > 0) Divider(Modifier.padding(horizontal = 16.dp))
-                    AboutLinkRow(title) { openLink(url) }
-                }
-            }
-        }
         Text(
             "由我的馬眼会发光（vs2pk0）维护，基于 Secack / Akari 的开源项目继续开发。\n原项目 © 2020–2022 Secack，遵循 GPL-3.0 许可证。",
             style = MaterialTheme.typography.caption,
