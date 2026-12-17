@@ -1,5 +1,6 @@
 package com.akari.ppx.utils
 
+import com.google.gson.JsonParser
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -18,9 +19,23 @@ class AssistantUpdatesTest {
         assertFalse(AssistantUpdates.isNewer("", "0.0.4"))
     }
 
-    @Test fun readsModuleRepoReleaseNames() {
-        // Xposed-Modules-Repo 的发布名即纯版本号，优先于标签。
-        assertEquals("0.0.7", AssistantUpdates.releaseVersion("20261010-0.0.7", "0.0.7"))
+    @Test fun usesGitHubTagAndMarkdownEvenWhenTitleDiffers() {
+        val json = JsonParser.parseString(
+            """{"tag_name":"v0.0.23","name":"皮友助手 新版","body":"## 新增小窗","draft":false,"prerelease":false}"""
+        ).asJsonObject
+        assertEquals(AssistantRelease("0.0.23", "## 新增小窗"), AssistantUpdates.parseRelease(json))
+        json.addProperty("draft", true)
+        assertNull(AssistantUpdates.parseRelease(json))
+        json.addProperty("draft", false)
+        json.addProperty("prerelease", true)
+        assertNull(AssistantUpdates.parseRelease(json))
+    }
+
+    @Test fun acceptsMissingNotesButRejectsAnInvalidTagWithNumericTitle() {
+        val json = JsonParser.parseString("""{"tag_name":"v0.0.23","name":"0.0.24","body":null}""").asJsonObject
+        assertEquals(AssistantRelease("0.0.23", "此版本暂无更新说明。"), AssistantUpdates.parseRelease(json))
+        json.addProperty("tag_name", "v0.0.23-beta")
+        assertNull(AssistantUpdates.parseRelease(json))
     }
 
     @Test fun readsModuleRepoTagFormats() {

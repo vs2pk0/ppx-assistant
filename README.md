@@ -4,8 +4,9 @@
 
 ## 最近更新
 
-- 0.0.22 修复开启「长按视频保持加速」后，长按视频画面边缘可能导致皮皮虾无响应的问题。
-- 第一次长按松手后保持加速，再次长按松手后恢复原播放速度。
+- 0.0.23 新增皮皮虾 6.7.0 适配。首页改为分类卡片，保留功能搜索，底部可选择赞助方式。
+- 在「视频与弹幕 → 播放画面」中可分别开启「小窗模式」和「播放清屏」。这两项默认关闭。
+- 打开助手时会检查 GitHub 正式版，也可以在「关于我们」手动检查。有新版时，弹窗会显示更新说明和两个网盘入口。
 
 ## 主要功能
 
@@ -18,19 +19,24 @@
 ## 界面截图
 
 <p>
-  <img src="docs/screenshots/comment-actions.webp" alt="手动送神和自动送神评设置" width="235">
-  <img src="docs/screenshots/feed-ward.webp" alt="首页列表常驻插眼设置" width="235">
+  <img src="docs/screenshots/home-0.0.23.webp" alt="首页与功能分类" width="235">
+  <img src="docs/screenshots/support-0.0.23.webp" alt="首页底部的赞助入口" width="235">
 </p>
 <p>
-  <img src="docs/screenshots/media-library.webp" alt="自定义表情和视频分组设置" width="235">
-  <img src="docs/screenshots/about.webp" alt="新版关于与支持页面" width="235">
+  <img src="docs/screenshots/playback-0.0.23.webp" alt="小窗模式与播放清屏开关" width="235">
+  <img src="docs/screenshots/about-0.0.23.webp" alt="检查更新与项目主页" width="235">
 </p>
 
 ## 安装与使用
 
 安装 APK 后，在 LSPosed 中启用「皮友助手」并勾选「皮皮虾」作用域。修改开关后，强行停止并重新打开皮皮虾使设置生效。
 
-适配皮皮虾 6.2.0、6.5.0、6.5.5、6.6.1 和 6.6.5。支持 LSPosed 1.9.x 旧版入口及支持 libxposed API 102 的现代框架。
+适配皮皮虾 6.2.0、6.5.0、6.5.5、6.6.1、6.6.5 和 6.7.0。支持 LSPosed 1.9.x 旧版入口及支持 libxposed API 102 的现代框架。
+
+- **小窗模式**　允许「皮皮虾」显示悬浮窗。在视频播放中回到桌面即可继续观看。拖动小窗可调整位置，轻触暂停或继续，左上角返回皮皮虾，右上角关闭。
+- **播放清屏**　在视频频道全屏播放时收起顶部频道栏与底部导航，暂停后重新显示。普通列表保留导航。
+
+[项目主页](https://mount.sb996.cn/software/ppx-assistant) · [GitHub 正式版](https://github.com/vs2pk0/ppx-assistant/releases/latest) · [夸克网盘](https://pan.quark.cn/s/544e1bcce493) · [中国移动网盘](https://yun.139.com/shareweb/#/w/i/2zwSkxsemeT7n)
 
 ## 赞赏支持
 

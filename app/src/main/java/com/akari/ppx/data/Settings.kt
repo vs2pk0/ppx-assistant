@@ -386,6 +386,16 @@ val prefItems: List<List<PrefItem?>> = (0..3).map { index ->
                     title = "之前时间格式"
                 ),
                 SwitchItem(
+                    key = "video_floating_window",
+                    title = "小窗模式",
+                    summary = "播放视频时回到桌面，继续在小窗播放。需允许皮皮虾显示悬浮窗"
+                ),
+                SwitchItem(
+                    key = "video_clear_screen",
+                    title = "播放清屏",
+                    summary = "全屏播放时隐藏上下栏，点按暂停后恢复"
+                ),
+                SwitchItem(
                     key = "keep_video_play_speed",
                     title = "长按视频保持加速",
                     summary = "再次长按取消加速"
@@ -802,46 +812,47 @@ val settingsCategories: List<SettingsCategory> by lazy {
         title, keys.map { byKey.getValue(it) }
     )
     listOf(
-        SettingsCategory("首页与导航", "频道排序、首页入口、底部导航与红点", listOf(
+        SettingsCategory("首页与导航", "频道、底栏、红点", listOf(
             section("频道与布局", "modify_channels", CHANNEL_KEY, "default_channel", "enable_double_layout_style"),
             section("首页入口", "hide_home_search_entry", "remove_stories", "hide_home_game_entry", "hide_coin_float_ball"),
             section("底部导航", "remove_bottom_view", "hide_bottom_topic_tab", "hide_bottom_message_tab", "remove_welfare_entry", "remove_publish_button"),
             section("红点与角标", "remove_red_dots", "modify_message_counts")
         )),
-        SettingsCategory("帖子与内容过滤", "广告屏蔽、帖子过滤与赞踩样式", listOf(
+        SettingsCategory("帖子与过滤", "广告、关键词、插眼", listOf(
             section("广告过滤", "remove_ads"),
             section("帖子过滤", "remove_feeds", "remove_feeds_keywords", "remove_feeds_users", "remove_official_feeds", "remove_promotional_feeds", "remove_live_feeds"),
             section("帖子操作栏", "use_feed_footer_new_style", "show_feed_ward_button", "modify_interaction_style", "digg_style", "diss_style", "enable_digg_sound")
         )),
-        SettingsCategory("评论与发布", "评论过滤、显示样式、评论能力与发帖", listOf(
+        SettingsCategory("评论与发布", "送神、评论样式、发帖", listOf(
             section("评论过滤", "remove_comments", "remove_comments_keywords", "remove_comments_users"),
             section("评论显示", "remove_detail_bottom_view", "enable_old_god_icon_style", "enable_female_prompt", "female_prompt_color", "show_exact_comment_time", "recent_time_format", "exact_time_format"),
             section("评论功能", "comment_text_color", "unlock_illegal_words", "unlock_video_comment_limit", "unlock_highlight", "unlock_send_god_limit", CommentGod.BUTTON),
             section("自动送神评", AutoSendGod.ENABLED, AutoSendGod.MODE, AutoSendGod.FLOOR),
             section("发帖功能", "unlock_1080p_limit", "enable_show_location_label")
         )),
-        SettingsCategory("视频与弹幕", "播放倍速、划动防误触与弹幕功能", listOf(
-            section("视频播放", "normal_play_speed", "pressed_play_speed", "keep_video_play_speed", "prevent_mistouch"),
+        SettingsCategory("视频与弹幕", "小窗、清屏、倍速", listOf(
+            section("播放画面", "video_floating_window", "video_clear_screen"),
+            section("播放与手势", "normal_play_speed", "pressed_play_speed", "keep_video_play_speed", "prevent_mistouch"),
             section("弹幕功能", "unlock_danmaku", "query_danmaku_sender")
         )),
-        SettingsCategory("下载与分享", "图片、视频、音频保存与分享面板", listOf(
+        SettingsCategory("下载与分享", "去水印、保存、转发", listOf(
             section("下载与保存", "remove_download_restrictions", "save_image", "save_video", "save_audio"),
             section("分享面板", "copy_item", "simplify_share")
         )),
-        SettingsCategory("表情与视频", "自定义表情、视频分组与收藏管理", listOf(
+        SettingsCategory("表情与视频", "自定义分组、收藏", listOf(
             section("分组与收藏", "enable_custom_emoticon", "batch_collect_emoticon", "unlock_emoji_limit"),
             section("自定义视频", "enable_custom_video")
         )),
-        SettingsCategory("我的与个人资料", "我的页入口、用户查询与本机资料", listOf(
+        SettingsCategory("个人资料", "我的页面、用户信息", listOf(
             section("我的页入口", "show_mine_settings_entry", "hide_mine_pet_entry", "hide_mine_history_entry", "hide_mine_welfare_entry", "hide_mine_create_center", "hide_mine_more_functions"),
             section("用户信息", "show_register_escape_time", "unlock_search_user_limits", "remove_avatar_decoration", "hide_nickname_medals"),
             section("本机资料自定义", "customize", "username", "description", "certify_type", "certify_desc", "like_count", "followers_count", "following_count", "point", "enter_black_house")
         )),
-        SettingsCategory("启动与隐私", "启动展示、提示弹窗、更新与浏览记录", listOf(
+        SettingsCategory("启动与隐私", "开屏、弹窗、浏览记录", listOf(
             section("启动与提示", "skip_splash", "remove_teenager_dialog", "remove_privacy_dialog", "hide_new_medal_popup", "disable_update"),
             section("浏览记录", "disable_history_items")
         )),
-        SettingsCategory("模块与备份", "数据目录、备份恢复、桌面图标与日志", listOf(
+        SettingsCategory("模块与备份", "备份恢复、存储目录、桌面图标与日志", listOf(
             section("数据与备份", "storage_dir", "export_backup", "import_backup"),
             section("模块设置", "hide_icon", "runtime_log")
         ))

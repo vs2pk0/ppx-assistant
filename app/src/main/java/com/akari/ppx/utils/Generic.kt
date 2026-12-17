@@ -186,17 +186,17 @@ inline fun <T, R> T.checkUnless(other: T, unsatisfiedAction: T.() -> R?): R? =
 
 fun Context.showToast(text: String) = Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
 
-fun Context.openBrowser(uri: String) = Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
-    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-}.let(this::startActivity)
-
-fun Context.openProjectPage() {
+fun Context.openBrowser(uri: String) {
     try {
-        openBrowser(PROJECT_PAGE_URI)
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     } catch (_: ActivityNotFoundException) {
-        showToast("未找到可打开下载页的应用")
+        showToast("未找到可打开链接的应用")
+    } catch (_: SecurityException) {
+        showToast("无法打开链接，请检查浏览器设置")
     }
 }
+
+fun Context.openProjectPage() = openBrowser(PROJECT_PAGE_URI)
 
 fun String.splitByOr() = TextUtils.SimpleStringSplitter('|').run {
     val dest = ArrayList<String>(length)

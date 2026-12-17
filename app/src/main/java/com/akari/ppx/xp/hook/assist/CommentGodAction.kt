@@ -127,7 +127,7 @@ internal object CommentGodAction {
 
 internal fun hostClass(name: String): Class<*> = Class.forName(name, false, cl)
 
-private val supportedActionVersions = setOf("6.5.5", "6.6.1", "6.6.5")
+private val supportedActionVersions = setOf("6.5.5", "6.6.1", "6.6.5", "6.7.0")
 
 internal fun supportsCommentActions(feature: String): Boolean {
     val version = ctx.packageManager.getPackageInfo(TARGET_APP_ID, 0).versionName
