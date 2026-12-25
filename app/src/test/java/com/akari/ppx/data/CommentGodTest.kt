@@ -1,11 +1,24 @@
 package com.akari.ppx.data
 
+import com.akari.ppx.utils.VersionChecker
+import com.akari.ppx.xp.hook.assist.supportedActionVersions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CommentGodTest {
+    @Test fun supportedModernHostsAreEnabledForCommentActions() {
+        assertEquals("6.7.1", VersionChecker.supportedVersions.first())
+        val modernHosts = VersionChecker.supportedVersions.filterNot { it == "6.2.0" || it == "6.5.0" }
+        assertTrue(modernHosts.isNotEmpty())
+        assertTrue(
+            "Missing comment/ward action support for ${modernHosts - supportedActionVersions}",
+            supportedActionVersions.containsAll(modernHosts)
+        )
+    }
+
     @Test fun onlyTheConfirmedSentStatusReportsSuccess() {
         assertEquals("送神成功", CommentGod.resultMessage(2))
         assertEquals("这条评论的神评已送满", CommentGod.resultMessage(3))
